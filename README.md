@@ -1,6 +1,6 @@
 # Edge Agent Telemetry: Serverless Agent Visibility Service
 
-High-performance serverless telemetry ingestion and observability worker deployed to Cloudflare Edge Workers, providing low-latency metrics collection for autonomous AI agents.
+Serverless telemetry ingestion and observability worker deployed to Cloudflare Edge Workers, collecting metrics for autonomous AI agents.
 
 ```mermaid
 graph TD
