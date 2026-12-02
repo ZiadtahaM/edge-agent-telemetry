@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>edge-agent-telemetry</title>
+<style>
+body{margin:0;background:#0d1117;color:#e6edf3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+main{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2rem;margin:0 0 8px}
+.desc{color:#9da7b3;font-size:1.1rem;margin:0 0 8px}
+.forknote{background:#1c2129;border:1px solid #30363d;border-radius:8px;padding:10px 14px;color:#9da7b3;font-size:.9rem;margin:16px 0}
+.forknote a{color:#6ea8fe}
+article{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:24px 28px;margin-top:20px}
+article h1,article h2,article h3{margin-top:1.2em}
+article a{color:#6ea8fe}
+article img{max-width:100%}
+article pre{background:#0d1117;padding:12px;border-radius:8px;overflow-x:auto}
+article code{background:#1c2129;padding:2px 6px;border-radius:4px;font-size:.9em}
+article pre code{background:none;padding:0}
+footer{margin-top:28px;font-size:.95rem}
+footer a{color:#6ea8fe;text-decoration:none;border:1px solid #30363d;border-radius:8px;padding:10px 16px;display:inline-block}
+</style></head><body><main>
+<h1>edge-agent-telemetry</h1>
+<p class="desc">Serverless telemetry ingestion worker deployed on Cloudflare Workers.</p>
+
+<article><h1>Edge Agent Telemetry: Serverless Agent Visibility Service</h1>
+<p>Serverless telemetry ingestion and observability worker deployed to Cloudflare Edge Workers, collecting metrics for autonomous AI agents.</p>
+<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">TD</span>
+    <span class="pl-ent">Agent</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Autonomous AI Agent<span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">HTTPS Post</span><span class="pl-k">|</span> <span class="pl-ent">EdgeWorker</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Cloudflare Edge Worker<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">EdgeWorker</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">IngressAuth</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>API Key &amp; Perimeter Auth<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">IngressAuth</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">RateLimit</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Token Bucket Rate Limiter<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">RateLimit</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Metrics</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span>Telemetry Normalization &amp; Aggregation<span class="pl-pds"><span class="pl-sg">]</span></span></span>
+    <span class="pl-ent">Metrics</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">KVStore</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[(</span></span>Cloudflare KV / D1 Analytics<span class="pl-pds"><span class="pl-sg">)]</span></span></span></pre></div>
+<h2>Architectural Overview</h2>
+<p>Edge Agent Telemetry runs on Cloudflare Workers edge nodes globally, ensuring single-digit millisecond response times for agent heartbeats, status logs, and error metrics.</p>
+<h3>Key Components</h3>
+<ul>
+<li><strong>Edge Worker (<code class="notranslate">src/</code>)</strong>: Stateless TypeScript worker handling ingestion requests, CORS preflights, and token verification.</li>
+<li><strong>Wrangler Configuration (<code class="notranslate">wrangler.toml</code>, <code class="notranslate">wrangler.jsonc</code>)</strong>: Declarative deployment bindings for Cloudflare Workers environments.</li>
+<li><strong>Python Automation Client (<code class="notranslate">script.py</code>)</strong>: Companion telemetry agent library for emitting heartbeats and task progress.</li>
+</ul>
+<h2>Technology Stack</h2>
+<ul>
+<li><strong>Runtime</strong>: Cloudflare Workers</li>
+<li><strong>Language</strong>: TypeScript 5+ / Python 3.11+</li>
+<li><strong>Tooling</strong>: Wrangler CLI</li>
+</ul>
+<h2>Deployment</h2>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> Install dependencies</span>
+npm install
+
+<span class="pl-c"><span class="pl-c">#</span> Deploy to Cloudflare Workers</span>
+npx wrangler deploy</pre></div></article>
+<footer><a href="https://github.com/ZiadtahaM/edge-agent-telemetry">View on GitHub</a></footer>
+</main></body></html>
