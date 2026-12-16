@@ -18,7 +18,7 @@ Edge Agent Telemetry runs on Cloudflare Workers edge nodes globally, ensuring si
 ### Key Components
 
 - **Edge Worker (`src/`)**: Stateless TypeScript worker handling ingestion requests, CORS preflights, and token verification.
-- **Wrangler Configuration (`wrangler.toml`, `wrangler.jsonc`)**: Declarative deployment bindings for Cloudflare Workers environments.
+- **Wrangler Configuration (`wrangler.toml`)**: Declarative deployment bindings for Cloudflare Workers environments.
 - **Python Automation Client (`script.py`)**: Companion telemetry agent library for emitting heartbeats and task progress.
 
 ## Technology Stack
